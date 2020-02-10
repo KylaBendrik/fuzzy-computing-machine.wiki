@@ -1,4 +1,4 @@
-const { BrowserWindow } = require('electron').remote
+`const { BrowserWindow } = require('electron').remote
 
 window.onload=function(){
   const newEmployeeBtn = document.getElementById("new_employee");
