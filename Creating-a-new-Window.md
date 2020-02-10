@@ -1,4 +1,4 @@
-`const { BrowserWindow } = require('electron').remote
+const { BrowserWindow } = require('electron').remote
 
 window.onload=function(){
   const newEmployeeBtn = document.getElementById("new_employee");
@@ -11,4 +11,4 @@ window.onload=function(){
     win.loadURL(`file://${__dirname}/new_employee_wizard.html`)
     win.show()
   })
-}`
+}
