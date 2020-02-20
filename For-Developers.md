@@ -1,1 +1,0 @@
-Want to edit? Here's the steps to get this program ready to work with on your computer:
