@@ -1,5 +1,5 @@
 To create HTML docs:
-./node_modules/.bin/jsdoc src/** -d ./docs
+`documentation.js build src/** -f html -o docs`
 
 To create MD docs: 
-documentation build src/** -f md
+`documentation readme src/** --section=Docs`
