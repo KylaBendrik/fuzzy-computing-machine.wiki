@@ -23,5 +23,21 @@
 9. 'get contact info' replies to event with 'contact info delivered' and hash
 10. getContactInfo() resolves promise with contactInfo
 11. OrgInfo.svelte assigns the result ^ to local variable contactFormData
-11. 
 
+## Updating Info from form
+1. on form submission, OrgInfo.svelte runs save()
+2. save() (OrgInfo.svelte) askes MainAPI to run saveContactInfo(contactFormData) (preload.js)
+3. saveContactInfo(data) returns new promise, waiting for event reply 'contact info saved', sending message 'save contact info'
+4. event 'save contact info' asks aRecordController to run updateARecord(data) (a_record_controller)
+5. updateARecord(hash) asks ARecord to readARecord()
+6. readARecord() (a_record.js) asks findMostRecentARecord() for the most recent record
+7. readARecord() reads file
+8. readARecord() returns file contents
+9. updateARecord(data) then changes each property of the file hash, for each property of the data hash.
+10. updataARecord(data) asks ARecord to saveARecord(data)
+11. saveARecord(data) JSON.stringifies the data
+12. saveArecord(data) writes a new file, with the current time in the file name (to combat JSON caching)
+13. saveARecord(data) returns the record as JSON (not used)
+14. updateARecord(data) returns the data
+15. event 'save contact info' replies 'contact info saved'
+16. saveContactInfo resolves
