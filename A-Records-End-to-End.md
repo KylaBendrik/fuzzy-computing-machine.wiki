@@ -26,8 +26,18 @@
 
 svelte =A> preload =B> main =C> controller =D> model =E> file =F> (Then work your way back out)
 ### transformation A looks like (in .svelte file)
-MainAPI.function().then(result => javascript_to_put_in_html)
-
+`MainAPI.myFunction().then(result => javascript_to_put_in_html)`
+### transformation B looks like (in preload.js)
+`const {contextBridge, ipcRenderer} = require('electron')
+contextBridge.exposeInMainWorld('MainAPI', {
+  myFunction() {
+    return new Promise((resolve, _reject) => {
+      ipcRenderer.once('my data is delievered', 
+      (_event, result) => resolve(result));
+      ipcRenderer.send('please get data', {});
+    }
+  }
+})`
 
 ## Updating Info from form
 1. on form submission, OrgInfo.svelte runs save()
