@@ -11,7 +11,7 @@
 3. See formatted file
 
 # Pipelines
-## Updating Info
+## Populating Info into form
 1. OrgInfo.svelte asks MainAPI (via preload.js) to run getContactInfo()
 2. getContactInfo() (preload.js) asks MainAPI (main.js) to expose in Main World a new promise, delivering contact info
 3. event 'get contact info' (main.js) asks aRecordController for createFormDataObj()
