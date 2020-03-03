@@ -24,6 +24,11 @@
 10. getContactInfo() resolves promise with contactInfo
 11. OrgInfo.svelte assigns the result ^ to local variable contactFormData
 
+svelte =A> preload =B> main =C> controller =D> model =E> file =F> (Then work your way back out)
+### transformation A looks like (in .svelte file)
+MainAPI.function().then(result => javascript_to_put_in_html)
+
+
 ## Updating Info from form
 1. on form submission, OrgInfo.svelte runs save()
 2. save() (OrgInfo.svelte) askes MainAPI to run saveContactInfo(contactFormData) (preload.js)
